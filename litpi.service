@@ -1,0 +1,22 @@
+[Unit]
+Description=LitPI daemon (runs litpi.py)
+
+[Service]
+Type=simple
+
+# run from your project dir so relative imports/workdir work
+WorkingDirectory=/home/bean/services/litserver/ForeYay-
+
+# call the venv Python binary directly (no 'source' needed)
+ExecStart=/home/bean/services/litserver/litground/bin/python /home/bean/services/litserver/ForeYay-/ForeYay.py
+
+# stdout -> journal
+StandardOutput=journal
+StandardError=journal
+
+# restart policy
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
